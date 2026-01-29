@@ -1,0 +1,61 @@
+Connect React to Django
+
+step 1 : 
+	create project on Django using DRF
+step 2 : 
+	create superuser and insert data 
+step 3 :
+	create react application 
+Step 4 :
+	create component in react 
+		1. viewall
+		2. create
+		3. update
+		4. delete
+step 5 :
+	go to this website : https://pypi.org/
+	search  : django-cors-headers 
+	import this library to connect react to Django :  pip install django-cors-headers
+step 6 : 
+
+	go to your Django project setting.py file
+		INSTALLED_APPS = [
+    			'djangoreactconnapp',
+    			'rest_framework',
+    			'corsheaders',
+			]
+
+		MIDDLEWARE = [
+    			'corsheaders.middleware.CorsMiddleware',
+			]
+
+		CORS_ALLOWED_ORIGINS = [
+   			'http://localhost:3000',
+   			'http://localhost:5173',
+			]
+step 7 :
+	go to your react application  app.jsx comp :  create  <Browserrouter> 
+	go to your react application  viewall.jsx comp : 
+          const [students, setStudents] = useState([])
+  	    useEffect(() => {
+    	      async function getAllStudent() {
+      		try {
+        	   const students = await axios.get("http://127.0.0.1:8000/app/getall/")
+        	   console.log(students.data)
+                   setStudents(students.data)
+                    } 
+	       catch (error) {
+                  console.log(error)
+                    }
+               }
+            getAllStudent()
+          }, [])
+
+step 8 :
+	start both server
+		Django : python manage.py runserver      
+		ReactJs  : npm run dev 
+
+	
+
+
